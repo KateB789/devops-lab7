@@ -24,7 +24,7 @@ async def get_user(user_id: int):
 
         if user is None:
             raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
+                status_code = status.HTTP_404_NOT_FOUND,
                 detail="User not found"
             )
 
