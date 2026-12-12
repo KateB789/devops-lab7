@@ -1,0 +1,42 @@
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    networks:
+      - frontend
+      - backend
+    ports:
+      - "8082:8080"
+    env_file:
+      - ./backend/.env
+
+  db:
+    image: postgres:17
+    networks:
+      - backend
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: devopsLabs
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    networks:
+      - frontend
+    ports:
+      - "8081:80"
+    volumes:
+      - ./nginx/dist:/public
+
+volumes:
+  postgres_data:
+
+networks:
+  frontend:
+  backend:
+
